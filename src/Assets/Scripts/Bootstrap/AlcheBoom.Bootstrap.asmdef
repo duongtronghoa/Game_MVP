@@ -1,0 +1,20 @@
+{
+    "name": "AlcheBoom.Bootstrap",
+    "rootNamespace": "AlcheBoom.Bootstrap",
+    "references": [
+        "AlcheBoom.Contracts",
+        "AlcheBoom.Simulation",
+        "AlcheBoom.Controllers",
+        "AlcheBoom.Presentation"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
+

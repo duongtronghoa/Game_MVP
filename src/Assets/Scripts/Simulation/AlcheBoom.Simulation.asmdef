@@ -1,0 +1,17 @@
+{
+    "name": "AlcheBoom.Simulation",
+    "rootNamespace": "AlcheBoom.Simulation",
+    "references": [
+        "AlcheBoom.Contracts"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true
+}
+
