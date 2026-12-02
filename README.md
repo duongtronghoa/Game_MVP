@@ -1,26 +1,54 @@
-# Alche-Boom — bản sao đọc gọn
+# Alche-Boom
 
-Bản sao độc lập từ working tree ngày 25/11/2026. Đây là source và tài liệu để đọc/tiếp tục phát triển, **chưa phải game hoặc build đã nghiệm thu**. Thư mục này không chứa lịch sử Git và không sửa repository gốc.
+Game PC offline đặt bom theo ô. Thiết kế mục tiêu mở rộng nằm trong
+[Game_context](Game_context.md) và GDD DOCX 2.7.1, gồm Arena local, chiến dịch,
+nguyên tố và tiến trình. Các spec foundation giữ phạm vi kỹ thuật và lịch sử riêng;
+sự tồn tại của source không chứng minh gameplay đã được kiểm thử hoặc nghiệm thu.
 
-## Đọc theo thứ tự
+Repository có hai project Unity độc lập:
 
-1. [Bối cảnh thiết kế](Game_context.md) — mục tiêu gameplay gốc.
-2. [GDD v2.7.1](References/Alche-Boom_GDD_v2.7.1.md) — luật và yêu cầu chi tiết; các mục mở rộng vẫn cần quyết định phạm vi.
-3. [Kế hoạch engineering 4 tuần](docs/plans/master-prompt-v3-execution.md) — module, phân công A/B, phụ thuộc, effort và rủi ro. Đây là kế hoạch đề xuất, chưa là bằng chứng triển khai.
-4. [Acceptance và truy vết](docs/qa/game-context-v27-acceptance.md) — các ca kiểm tra được thiết kế; kết quả game hiện là **Not tested**.
-5. [Code Unity](src/Assets/Scripts/) — xem các assembly theo thứ tự Contracts → Simulation → Controllers → Presentation → Bootstrap.
-6. [Credits](CREDITS.md) — trạng thái tài nguyên thực sự có trong bản sao.
+- [src](src/): source đã có trên `main`, khai báo Editor **6000.6.5f1**.
+- [Unity/AlcheBoom](Unity/AlcheBoom/): diagnostic foundation của feature 001,
+  ghim **6000.3.27f1**, có Bootstrap, input hai slot, contracts và test/build tooling.
+  Unity compile/tests/build của foundation còn Blocked theo evidence hiện có.
 
-## Mở project
+Tooling `tools/unity.ps1` chỉ điều khiển project foundation. Chọn đúng project và
+Editor; không tự đồng bộ hoặc nâng/hạ phiên bản giữa hai project.
 
-Mở **`src/`** bằng Unity Editor **6000.6.5f1**. Giữ nguyên `src/Assets` cùng mọi file `.meta`, `src/Packages/manifest.json`, `packages-lock.json` và `src/ProjectSettings`. Unity sẽ tự tạo lại `Library`, `Temp` và file IDE khi mở.
+Rà soát ngày 2026-11-13: giữ **tối đa 2 người + 2 bot, 4 tuần** theo quyết định
+người dùng; gameplay đối chiếu Game_context v2.7. Không cần đưa `Unity/` vào `src/`.
+Xem [cấu trúc repo](docs/repository-structure.md),
+[master prompt v3.1](References/Alche-Boom_Master_Prompt_v3.md),
+[báo cáo và checklist thực thi](docs/reports/master-prompt-v3-audit.md),
+[kiến trúc/kế hoạch Dev A-B](docs/plans/master-prompt-v3-execution.md),
+[acceptance/trace](docs/qa/game-context-v27-acceptance.md) và
+[asset register](docs/assets/asset-register.md).
+Đây là hồ sơ thiết kế/audit; các gate runtime chưa đạt không được coi là đã hoàn thành.
 
-`src/Assets/Scripts` hiện là prototype simulation hai người trên map mẫu; bot, Campaign và nhiều luật trong GDD chưa có trong code này. `src/ProjectSettings/EditorBuildSettings.asset` chưa khai báo scene; các thư mục Audio/Scenes/Settings/Sprites chỉ có README giữ chỗ. Vì vậy bản sao **chưa có đường chạy/build game hoàn chỉnh**. Chưa có kết quả Unity test/build/smoke xác nhận cho `src/`.
+- [Tài liệu đầu vào](References/Alche-Boom_Master_Prompt_v2.md)
+- [GDD v1.0 đề xuất](References/Alche-Boom_GDD_v1.0.md)
+- [Hướng dẫn agent và cách chọn skill](AGENTS.md)
+- [Quy trình Spec Kit và cách sử dụng](docs/SPECKIT-WORKFLOW.md)
+- [Prompt tạo AGENTS.md và project skills](docs/prompts/SETUP-AGENTS-SKILLS.md)
+- [Constitution draft](.specify/memory/constitution.md)
+- [Technical baseline và môi trường thực](docs/technical-baseline.md)
+- [Mở project, IDE, test/build và Git](docs/unity-setup.md)
+- [Feature foundation](specs/001-unity-project-foundation/spec.md)
+- [Kết quả/evidence](specs/001-unity-project-foundation/verification.md)
+- [Đề xuất tick/input handoff 002](specs/002-simulation-tick-handoff/spec.md)
+- [Trạng thái kế hoạch 002](specs/002-simulation-tick-handoff/plan.md)
+- [Thẩm định nguồn v2.5 cho đề xuất 002](docs/reference-adaptation.md)
 
-## Phạm vi làm việc hiện được giữ
+Branch `001-unity-project-foundation` đóng gói source/tooling foundation;
+`002-simulation-tick-handoff` dựa trên branch 001 và chỉ thêm tài liệu đề xuất cùng
+công cụ kiểm tra tài liệu/map. Feature 002 chưa có implementation plan, tasks,
+contract mới hoặc runtime implementation; các kiểm thử của nó vẫn Not tested.
 
-PC offline, bàn phím P1 WASD/P2 Arrow Keys, tối đa hai người thật và hai bot, tổng không quá bốn Actor. Kế hoạch core dùng giả định bốn tuần và dành thời gian riêng cho review, tích hợp, regression. GDD mô tả mục tiêu rộng hơn; Campaign/progression cần gate và thêm capacity, còn gamepad hoặc năm Actor không thuộc phạm vi đang giữ. GitHub Issues 12 tuần là backlog khác, chưa thay thế kế hoạch này.
+Kiểm tra công cụ tại root repo bằng PowerShell:
 
-## Vì sao bản sao ngắn
+```powershell
+.\tools\speckit.ps1 check
+```
 
-Chỉ giữ một Unity project (`src/`) và các tài liệu cần để hiểu yêu cầu → kế hoạch → code → acceptance. Không chép project diagnostic `Unity/AlcheBoom/`, Spec Kit/agent setup, PixelFX chưa tích hợp, DOCX/slide, report lịch sử, build, log, cache hay `.git`. Những thứ đó vẫn ở repository gốc. Ba tài liệu Markdown được sửa **link nội bộ trong bản sao** để tránh trỏ tới file không mang theo; code và Unity settings được copy nguyên trạng.
+Trong chat Codex, bắt đầu với `$speckit-specify` để soạn đặc tả feature. Đọc
+workflow trước khi lập kế hoạch hoặc triển khai; MVP gameplay vẫn cần chốt riêng.

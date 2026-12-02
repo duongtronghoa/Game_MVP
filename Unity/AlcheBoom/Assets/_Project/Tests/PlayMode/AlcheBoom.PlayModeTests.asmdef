@@ -1,0 +1,7 @@
+{
+  "name": "AlcheBoom.PlayModeTests",
+  "rootNamespace": "AlcheBoom.Tests.PlayMode",
+  "references": ["AlcheBoom.Contracts", "AlcheBoom.Bootstrap", "Unity.InputSystem"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "autoReferenced": false
+}

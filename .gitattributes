@@ -1,0 +1,19 @@
+# Preserve the line endings used by Spec Kit's integrity manifests.
+* text=auto eol=lf
+*.cs text eol=lf
+*.ps1 text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.asmdef text eol=lf
+*.inputactions text eol=lf
+*.unity text eol=lf
+*.prefab text eol=lf
+*.asset text eol=lf
+*.meta text eol=lf
+*.png binary
+*.jpg binary
+*.wav binary
+*.ogg binary
+*.ttf binary
+*.docx binary
+*.pdf binary

@@ -3,7 +3,7 @@
 Ngày 2026-11-13. Đây là **thiết kế test**, không phải implementation/test result.
 Tất cả QA-Qxx dưới đây có actual **chưa chạy game**, status **Not tested**,
 evidence runtime **chưa có**. Check tài liệu/map/static trong
-audit trong repo gốc không đổi những trạng thái này.
+[audit](../reports/master-prompt-v3-audit.md) không đổi những trạng thái này.
 Owner A/B và reviewer đối ứng là phân công dự kiến, chưa phải phê duyệt.
 
 Namespace CTX27/R và QA-Q là nhãn local của báo cáo, không cấp đè FR/TC canonical.

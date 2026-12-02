@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "workflows": {
+    "speckit": {
+      "name": "Full SDD Cycle",
+      "version": "1.0.1",
+      "description": "Runs specify \u2192 plan \u2192 tasks \u2192 implement with review gates",
+      "source": "bundled",
+      "installed_at": "2026-10-23T06:16:29.757740+00:00",
+      "updated_at": "2026-10-23T06:16:29.757740+00:00"
+    },
+    "alche-boom": {
+      "name": "Alche-Boom Feature Delivery",
+      "version": "0.1.0",
+      "description": "Specify, plan, trace tasks, analyze, implement and assess convergence with review gates",
+      "source": "docs\\workflows\\alche-boom.yml",
+      "installed_at": "2026-10-23T14:19:35.846302+00:00",
+      "updated_at": "2026-10-23T14:19:35.846302+00:00"
+    }
+  }
+}

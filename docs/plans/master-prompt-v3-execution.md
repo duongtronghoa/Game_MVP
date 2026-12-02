@@ -1,7 +1,10 @@
 # Hồ sơ thực thi engineering Alche-Boom v3
 
 Ngày2026-11-13; status **thiết kế/kế hoạch đề xuất, chưa triển khai gameplay**.
-Nguồn trong bản sao: [context v2.7](../../Game_context.md) và [GDD v2.7.1](../../References/Alche-Boom_GDD_v2.7.1.md). Bản gốc còn đối chiếu prompt v3.1, technical baseline, CR-API-01, spec 001/002 và constitution draft; các artifact nền lịch sử này không đóng gói trong bản đọc gọn. Không ratify constitution hay thay
+Nguồn: [prompt v3.1](../../References/Alche-Boom_Master_Prompt_v3.md),
+[context v2.7](../../Game_context.md), quyết định người dùng giữ2 người+2 bot/4tuần,
+[baseline](../technical-baseline.md), [CR-API-01](../../specs/001-unity-project-foundation/contracts/CR-API-01.md),
+spec001/002, source src và constitution draft. Không ratify constitution hay thay
 plan002 bằng hồ sơ này. Task dưới đây là backlog engineering, chưa là tasks.md
 của một feature được analyze/readiness review.
 

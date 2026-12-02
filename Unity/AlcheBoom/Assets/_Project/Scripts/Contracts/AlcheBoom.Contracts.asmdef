@@ -1,0 +1,7 @@
+{
+  "name": "AlcheBoom.Contracts",
+  "rootNamespace": "AlcheBoom.Contracts",
+  "references": [],
+  "noEngineReferences": true,
+  "autoReferenced": false
+}

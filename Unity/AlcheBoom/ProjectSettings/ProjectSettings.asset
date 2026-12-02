@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!129 &1
+PlayerSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 28
+  productGUID: 7a7bd87b2ed44c73a8b594fcab036dda
+  companyName: AlcheBoomTeam
+  productName: Alche-Boom Foundation
+  bundleVersion: 0.1.0
+  defaultScreenWidth: 1280
+  defaultScreenHeight: 720
+  defaultIsNativeResolution: 0
+  fullScreenMode: 3
+  resizableWindow: 1
+  runInBackground: 1
+  forceSingleInstance: 0
+  usePlayerLog: 1
+  colorSpace: 0
+  activeInputHandler: 1
+  scriptingBackend:
+    Standalone: 0
+  apiCompatibilityLevelPerPlatform:
+    Standalone: 6
+  allowUnsafeCode: 0
+  stripEngineCode: 1
+  scriptingRuntimeVersion: 1

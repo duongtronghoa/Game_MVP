@@ -1,0 +1,6 @@
+{
+  "name": "AlcheBoom.Controllers",
+  "rootNamespace": "AlcheBoom.Controllers",
+  "references": ["AlcheBoom.Contracts", "Unity.InputSystem"],
+  "autoReferenced": false
+}

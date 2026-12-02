@@ -1,0 +1,13 @@
+# QA — planned, no tests claimed
+- [ ] One approved style, 2 references and DESIGN.md version.
+- [ ] All MVP UI screens, legal roster and navigation; full target gated.
+- [ ] Asset alpha, no baked dynamic text, pivots, crop, 9-slice, atlas, tiling and sprite animation inspected.
+- [ ] Actual Unity scene/prefab/Inspector bindings; no missing scripts; one EventSystem.
+- [ ] 1080p, 720p, 16:10 screenshots; Vietnamese glyphs/focus/board visibility.
+- [ ] Keyboard hints from actual approved catalog; focus lost explicit resume; no double submit.
+- [ ] Match winner/bot/draw/timeout/replay and validation; no fake outcome/rewards.
+- [ ] Hazard exact cells, smoke concealment, dev overlay only.
+- [ ] Actual compile, EditMode, PlayMode/build; command, editor version, pass/fail and evidence.
+- [ ] Performance measured if possible, not assumed; texture memory and draw calls checked.
+- [ ] Provenance, third-party license notices, AI disclosure and human approval.
+- [ ] Diff reviewed, no unrelated engine/logic change; Dev A contract review; Dev B visual QA.

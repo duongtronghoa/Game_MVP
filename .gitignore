@@ -1,14 +1,81 @@
-# Unity and IDE generated files
+# Unity generated folders
 **/[Ll]ibrary/
 **/[Tt]emp/
 **/[Oo]bj/
-**/[Ll]ogs/
-**/[Uu]ser[Ss]ettings/
 **/[Bb]uild/
 **/[Bb]uilds/
-*.csproj
-*.sln
-*.slnx
+**/[Ll]ogs/
+**/[Uu]ser[Ss]ettings/
+**/[Mm]emoryCaptures/
+**/.vsconfig
+**/*.slnx
+
+# Visual Studio / Rider / VS Code
 .vs/
 .idea/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.opendb
+*.VC.db
+
+# Unity3D generated meta files
+*.pidb.meta
+*.pdb.meta
+
+# Unity CrashHandler
+sysinfo.txt
+
+# Local workspace scratch / lecture slides
+docx_extracted_content.txt
+Slide/
+
+# PixelFX output caches
+tools/pixelfx/records/
+tools/pixelfx/sheets/
+tools/pixelfx/node_modules/
+
+# OS generated
+.DS_Store
+Thumbs.db
+desktop.ini
 *.log
+
+# Preserved local workspace exclusions
+# Local reference documents (track markdown and specifications, ignore heavy binaries)
+/References/*
+!/References/*.md
+!/References/*.json
+
+# Unity project caches and generated IDE files
+/Unity/AlcheBoom/[Ll]ibrary/
+/Unity/AlcheBoom/[Tt]emp/
+/Unity/AlcheBoom/[Oo]bj/
+/Unity/AlcheBoom/[Ll]ogs/
+/Unity/AlcheBoom/[Uu]ser[Ss]ettings/
+/Unity/AlcheBoom/[Bb]uild/
+/Unity/AlcheBoom/[Bb]uilds/
+/Unity/AlcheBoom/[Mm]emoryCaptures/
+/Unity/AlcheBoom/[Rr]ecordings/
+/Unity/AlcheBoom/.vs/
+/Unity/AlcheBoom/.idea/
+/Unity/AlcheBoom/*.csproj
+/Unity/AlcheBoom/*.sln
+/Unity/AlcheBoom/*.slnx
+/Unity/AlcheBoom/*.user
+/Unity/AlcheBoom/*.pidb
+/Unity/AlcheBoom/*.opendb
+/Unity/AlcheBoom/*.VC.db
+/Unity/AlcheBoom/Assets/StreamingAssets/aa/
+/artifacts/
+/tools/Foundation.CoreChecks/obj/
+!/tools/Foundation.CoreChecks/Foundation.CoreChecks.csproj
+.DS_Store
+Thumbs.db

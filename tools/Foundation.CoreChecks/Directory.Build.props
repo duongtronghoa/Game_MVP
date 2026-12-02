@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>../../artifacts/foundation/core/obj/</BaseIntermediateOutputPath>
+    <OutputPath>../../artifacts/foundation/core/bin/</OutputPath>
+  </PropertyGroup>
+</Project>

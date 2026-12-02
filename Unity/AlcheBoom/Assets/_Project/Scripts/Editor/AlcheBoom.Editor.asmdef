@@ -1,0 +1,7 @@
+{
+  "name": "AlcheBoom.Editor",
+  "rootNamespace": "AlcheBoom.Editor",
+  "references": [],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": false
+}

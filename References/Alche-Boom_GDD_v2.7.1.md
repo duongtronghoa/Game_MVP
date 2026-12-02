@@ -775,7 +775,7 @@ Các mã `CTX27/R-*` và `QA-Q*` là nhãn local của hồ sơ thiết kế, kh
 Priority M=Must MVP đề xuất; S=Should conditional; C=Could. Precondition chung:
 đúng version config/KB/map đã freeze trong feature, mode và actor hợp lệ; thay đổi
 state chỉ qua Simulation. Source Game_context.md trừ ngoại lệ user đã ghi trong prompt.
-Task Axx/Bxx định nghĩa tại [plan](../docs/plans/master-prompt-v3-execution.md).
+Task Axx/Bxx định nghĩa tại [plan](../plans/master-prompt-v3-execution.md).
 R-xx là cách viết gọn của CTX27/R-xx; Qxx là cách viết gọn của QA-Qxx.
 
 | Requirement / nguồn | Kết quả quan sát được và acceptance | Priority / owner-reviewer | Module → task | QA / source TC |

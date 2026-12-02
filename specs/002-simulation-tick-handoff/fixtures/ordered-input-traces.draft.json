@@ -1,0 +1,100 @@
+{
+  "status": "Draft test data. Runtime not tested.",
+  "contract": "../contracts/input-handoff-dev-b-draft.md",
+  "fixtureGuide": "../../../docs/qa/week-1-dev-b-input-fixtures.md",
+  "notation": {
+    "slot": "0 is Player 1, 1 is Player 2.",
+    "tickOrdinal": "Relative tick number inside the fixture. The runtime clock origin is pending review.",
+    "event": ["slot", "action", "phase"],
+    "edge": ["sequence", "slot", "action", "phase"],
+    "held": "The first array belongs to slot 0 and the second belongs to slot 1."
+  },
+  "cases": [
+    {
+      "tc": "TC-37",
+      "name": "short tap survives zero-tick renders",
+      "rateHz": 60,
+      "elapsedUs": [4000, 4000, 4000, 4000, 1000],
+      "eventsByRender": [[[0, "Place", "Press"], [0, "Place", "Release"]], [], [], [], []],
+      "expected": {
+        "commitsByRender": [0, 0, 0, 0, 1],
+        "pendingAfterRender": [2, 2, 2, 2, 0],
+        "committedBatches": [
+          {"tickOrdinal": 1, "edges": [[1, 0, "Place", "Press"], [2, 0, "Place", "Release"]], "held": [[], []]}
+        ]
+      }
+    },
+    {
+      "tc": "TC-38",
+      "name": "catch-up consumes edges once and keeps held",
+      "rateHz": 60,
+      "elapsedUs": [50000],
+      "eventsByRender": [[[0, "Place", "Press"], [1, "Left", "Press"]]],
+      "expected": {
+        "commitsByRender": [3],
+        "pendingAfterRender": [0],
+        "committedBatches": [
+          {"tickOrdinal": 1, "edges": [[1, 0, "Place", "Press"], [2, 1, "Left", "Press"]], "held": [["Place"], ["Left"]]},
+          {"tickOrdinal": 2, "edges": [], "held": [["Place"], ["Left"]]},
+          {"tickOrdinal": 3, "edges": [], "held": [["Place"], ["Left"]]}
+        ]
+      }
+    },
+    {
+      "tc": "TC-39",
+      "name": "two-slot order, abort, retry and suffix",
+      "epoch": 1,
+      "initialEvents": [[0, "Place", "Press"], [1, "Up", "Press"], [0, "Place", "Release"], [0, "Place", "Press"], [1, "Up", "Release"]],
+      "reserveTick": 7,
+      "firstCommit": "RejectedBeforeMutation",
+      "eventsWhilePending": [[1, "Right", "Press"]],
+      "tryWhilePending": ["PeekNextTick", "AckMissingReceipt", "AckReceiptForOtherBatch", "AckDefaultToken", "AckOtherSession", "AckWrongTick"],
+      "expected": {
+        "retryReturnsSameTokenAndBatch": true,
+        "retryBatch": {
+          "tickOrdinal": 7,
+          "edges": [[1, 0, "Place", "Press"], [2, 1, "Up", "Press"], [3, 0, "Place", "Release"], [4, 0, "Place", "Press"], [5, 1, "Up", "Release"]],
+          "held": [["Place"], []]
+        },
+        "pendingAfterInvalidOperations": 6,
+        "pendingAfterAcceptedCommitAndAck": 1,
+        "pendingAfterDuplicateAck": 1,
+        "nextBatch": {"tickOrdinal": 8, "edges": [[6, 1, "Right", "Press"]], "held": [["Place"], ["Right"]]}
+      }
+    },
+    {
+      "tc": "TC-40",
+      "name": "each lifecycle invalidation rejects a reserved batch",
+      "initialContext": "Gameplay",
+      "targetContextForChange": "Menu",
+      "initialEvents": [[0, "Place", "Press"], [1, "Right", "Press"]],
+      "reserveBeforeInvalidation": true,
+      "runIndependently": ["ChangeContext", "Pause", "FocusLost", "ApplicationSuspend", "AssignedDeviceLost", "Reset"],
+      "expectedAfterEachInvalidation": {
+        "epochAdvanced": true, "oldTokenAccepted": false, "pending": 0, "held": [[], []]
+      },
+      "focusRecovery": {
+        "steps": ["RestoreFocus", "CheckStillSuspended", "RequestResume", "ReleaseFormerlyHeldControls", "PressAgain"],
+        "expected": {"autoResume": false, "releaseCreatesGameplayEdge": false, "newPressAccepted": true}
+      }
+    },
+    {
+      "tc": "TC-42",
+      "name": "clock backlog and journal overflow are independent",
+      "clockInput": {"rateHz": 60, "maxTicksPerPump": 4, "elapsedUs": [250000, 0, 0, 0]},
+      "journalInput": {
+        "capacity": 64,
+        "alternatingPressReleaseCount": 64,
+        "pressReleasePair": [[0, "Place", "Press"], [0, "Place", "Release"]],
+        "extraPress": [0, "Place", "Press"]
+      },
+      "expected": {
+        "commitsByPump": [4, 4, 4, 3],
+        "backlogAfterPump": [11, 7, 3, 0],
+        "overflow": {"retainedPrefixCount": 64, "lastAcceptedSequence": 64, "state": "Faulted", "held": [[], []], "oldTokenAccepted": false},
+        "resumeClearsOverflow": false,
+        "resetClearsOverflowAndPending": true
+      }
+    }
+  ]
+}

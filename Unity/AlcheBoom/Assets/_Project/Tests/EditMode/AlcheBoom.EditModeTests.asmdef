@@ -1,0 +1,8 @@
+{
+  "name": "AlcheBoom.EditModeTests",
+  "rootNamespace": "AlcheBoom.Tests.EditMode",
+  "references": ["AlcheBoom.Contracts", "AlcheBoom.Simulation", "AlcheBoom.Controllers", "Unity.InputSystem"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "autoReferenced": false
+}

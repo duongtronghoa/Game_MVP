@@ -1,0 +1,6 @@
+{
+  "name": "AlcheBoom.Bootstrap",
+  "rootNamespace": "AlcheBoom.Bootstrap",
+  "references": ["AlcheBoom.Contracts", "AlcheBoom.Simulation", "AlcheBoom.Controllers", "AlcheBoom.Presentation", "Unity.InputSystem"],
+  "autoReferenced": false
+}

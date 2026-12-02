@@ -1,0 +1,67 @@
+schema_version: "1.0"
+workflow:
+  id: "alche-boom"
+  name: "Alche-Boom Feature Delivery"
+  version: "0.1.0"
+  author: "Alche-Boom project"
+  description: "Specify, plan, trace tasks, analyze, implement and assess convergence with review gates"
+
+requires:
+  speckit_version: ">=1.2.3"
+
+inputs:
+  feature:
+    type: string
+    required: true
+    prompt: "Describe the feature and confirmed scope"
+  technical_context:
+    type: string
+    required: true
+    prompt: "Provide the confirmed engine/version, language and build/test tools"
+
+steps:
+  - id: specify
+    command: speckit.specify
+    integration: codex
+    input:
+      args: "{{ inputs.feature }} Read .specify/memory/constitution.md and docs/SPECKIT-WORKFLOW.md. Use the project-local template override."
+  - id: review-spec
+    type: gate
+    message: "Review spec and resolve scope/input questions with speckit-clarify if needed. Confirm the MVP and technical context before planning."
+    options: [approve, reject]
+    on_reject: abort
+  - id: plan
+    command: speckit.plan
+    integration: codex
+    input:
+      args: "{{ inputs.technical_context }} Read docs/SPECKIT-WORKFLOW.md. Include contracts, two-developer ownership, acceptance tests and 20-25% weekly reserve."
+  - id: review-plan
+    type: gate
+    message: "Review stack evidence, contracts, dependencies, FR/TC coverage and capacity. Approve when the plan is actionable."
+    options: [approve, reject]
+    on_reject: abort
+  - id: tasks
+    command: speckit.tasks
+    integration: codex
+    input:
+      args: "Use the Alche-Boom tasks override. Include owner, different reviewer, effort, dependencies, FR/TC and verification tasks for every Must-have."
+  - id: analyze
+    command: speckit.analyze
+    integration: codex
+    input:
+      args: "Check constitution, scope, FR/TC traceability, ownership, dependencies and weekly reserve. Report unresolved findings with evidence."
+  - id: review-readiness
+    type: gate
+    message: "Resolve critical analysis findings before implementation. Rerun analysis after edits and review concrete artifacts and results."
+    options: [approve, reject]
+    on_reject: abort
+  - id: implement
+    command: speckit.implement
+    integration: codex
+    input:
+      args: "Implement reviewed tasks in dependency order. Record actual verification and pending human review; never invent passing results."
+  - id: converge
+    command: speckit.converge
+    integration: codex
+    input:
+      args: "Assess the feature against spec and constitution. Record remaining tasks, test evidence, hardware tests and developer review still pending."
